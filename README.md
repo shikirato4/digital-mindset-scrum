@@ -34,7 +34,7 @@ Las dailies y la retrospectiva están registradas en la planilla y en el tablero
 
 ## Enlaces
 
-- **Tablero Scrum:** https://github.com/shikirato4/digital-mindset-scrum/issues
+- **Tablero Scrum:** https://github.com/shikirato4/digital-mindset-scrum/blob/main/tablero.md
 - **Producto final:** https://github.com/shikirato4/digital-mindset-scrum/blob/main/producto/infografia-digital-mindset.png
 
 ## Fuentes consultadas
