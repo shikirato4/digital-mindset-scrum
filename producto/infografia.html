@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Infografía — Mentalidad Digital</title>
+<style>
+  :root{
+    --paper:#F4F1EA;
+    --ink:#0D1B2A;
+    --muted:#5C6B7A;
+    --lime:#D8FF3E;
+    --coral:#FF6B4A;
+    --line:rgba(13,27,42,.14);
+    --white:#FFFFFF;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#8d8d8d}
+  body{
+    font-family:"Segoe UI",Arial,sans-serif;
+    display:flex;justify-content:center;align-items:flex-start;
+    padding:0;
+  }
+  #infografia{
+    width:1080px;height:1920px;position:relative;overflow:hidden;
+    background:var(--paper);
+    color:var(--ink);
+    padding:64px 72px 56px;
+    display:flex;flex-direction:column;
+    background-image:
+      repeating-linear-gradient(0deg, transparent 0 39px, rgba(13,27,42,.035) 39px 40px);
+  }
+  /* top meta */
+  .meta{display:flex;justify-content:space-between;align-items:center;
+    font-size:17px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+  .meta .pill{border:2px solid var(--ink);border-radius:999px;padding:10px 18px;
+    background:var(--lime);letter-spacing:.14em}
+  .meta .year{color:var(--muted);letter-spacing:.24em}
+
+  h1{
+    margin-top:26px;
+    font-size:138px;line-height:.85;letter-spacing:-.055em;font-weight:900;
+  }
+  h1 em{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.04em}
+  .sub{
+    margin-top:20px;max-width:820px;font-size:29px;line-height:1.22;color:var(--muted);
+    font-weight:500;
+  }
+  .sub b{color:var(--ink);font-weight:800}
+
+  /* hero card */
+  .hero{
+    margin-top:30px;background:var(--ink);color:var(--paper);
+    border-radius:26px;padding:30px 34px;display:flex;gap:28px;align-items:flex-start;
+    box-shadow:0 18px 0 rgba(13,27,42,.10);
+  }
+  .hero .mark{
+    flex:0 0 auto;width:76px;height:76px;border-radius:50%;
+    background:var(--lime);color:var(--ink);display:grid;place-items:center;
+    font-size:38px;font-weight:900;
+  }
+  .hero p{font-size:26px;line-height:1.34;font-weight:500}
+  .hero p b{color:var(--lime)}
+
+  /* section headings */
+  .sec{margin-top:36px}
+  .sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:16px}
+  .sec-num{font-size:20px;font-weight:800;color:var(--coral);letter-spacing:.12em}
+  .sec-title{font-size:34px;font-weight:900;letter-spacing:-.03em;text-transform:uppercase}
+  .rule{flex:1;height:2px;background:var(--line)}
+
+  /* pillars */
+  .pillars{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+  .pillar{
+    border:2px solid var(--ink);border-radius:16px;padding:16px 14px 18px;
+    background:var(--white);min-height:118px;display:flex;flex-direction:column;gap:10px;
+  }
+  .pillar .n{font-size:14px;font-weight:800;color:var(--coral);letter-spacing:.12em}
+  .pillar .t{font-size:19px;line-height:1.1;font-weight:800;letter-spacing:-.01em}
+  .pillar svg{width:30px;height:30px;margin-top:auto}
+
+  /* two columns */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .card{border-radius:20px;padding:24px 26px;border:2px solid var(--ink);background:var(--white)}
+  .card.dark{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .card h3{font-size:22px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}
+  .card p{font-size:21px;line-height:1.3;color:var(--muted)}
+  .card.dark p{color:rgba(244,241,234,.78)}
+  .card .ico{width:44px;height:44px;margin-bottom:14px}
+  .card.dark .ico{color:var(--lime)}
+
+  /* scrum flow */
+  .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .step{position:relative;background:var(--white);border:2px solid var(--ink);
+    border-radius:16px;padding:16px 15px 14px;min-height:144px}
+  .step .big{font-size:46px;font-weight:900;line-height:.9;color:var(--lime);
+    -webkit-text-stroke:2px var(--ink);letter-spacing:-.04em}
+  .step .name{font-size:19px;font-weight:900;margin-top:8px;line-height:1.05}
+  .step .desc{font-size:16px;line-height:1.25;color:var(--muted);margin-top:6px}
+  .step:not(:last-child):after{
+    content:"→";position:absolute;right:-11px;top:50%;transform:translateY(-50%);
+    font-size:22px;font-weight:900;color:var(--coral);z-index:2;background:var(--paper);
+    padding:2px;
+  }
+
+  /* timeline */
+  .timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .tl{position:relative;background:var(--white);border:2px solid var(--ink);
+    border-radius:16px;padding:16px 18px 16px}
+  .tl .tag{font-size:13px;font-weight:900;letter-spacing:.12em;color:var(--coral)}
+  .tl h4{font-size:21px;font-weight:900;letter-spacing:-.01em;margin:2px 0 4px}
+  .tl p{font-size:17px;line-height:1.25;color:var(--muted)}
+
+  /* footer */
+  .footer{margin-top:auto;padding-top:20px;border-top:2px solid var(--ink);
+    display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+  .footer .quote{font-family:Georgia,serif;font-style:italic;font-size:30px;line-height:1.1;max-width:640px}
+  .footer .who{text-align:right;font-size:15px;line-height:1.45;color:var(--muted)}
+  .footer .who b{display:block;font-size:17px;color:var(--ink);letter-spacing:.06em;text-transform:uppercase}
+
+  .accent{color:var(--coral)}
+</style>
+</head>
+<body>
+<div id="infografia" role="img" aria-label="Infografía Mentalidad Digital">
+
+  <div class="meta">
+    <span class="pill">Digital Mindset · Scrum</span>
+    <span class="year">Proyecto integrador · 2026</span>
+  </div>
+
+  <h1>Pensar<br>en <em>digital</em></h1>
+  <p class="sub">No es saber usar herramientas. Es una forma de <b>decidir, aprender y colaborar</b> para crear valor real.</p>
+
+  <div class="hero">
+    <div class="mark">“</div>
+    <p>La mentalidad digital combina <b>curiosidad, datos y foco en las personas</b> para convertir la tecnología en resultados concretos.</p>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <span class="sec-title">Los 5 pilares</span>
+      <span class="rule"></span>
+    </div>
+    <div class="pillars">
+      <div class="pillar"><span class="n">01</span><span class="t">Curiosidad continua</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg>
+      </div>
+      <div class="pillar"><span class="n">02</span><span class="t">Decisiones con datos</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+      </div>
+      <div class="pillar"><span class="n">03</span><span class="t">Adaptación rápida</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg>
+      </div>
+      <div class="pillar"><span class="n">04</span><span class="t">Colaboración abierta</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-5 6-5s6 1.7 6 5M15 20c0-2.4 1.3-4 3.5-4 1.9 0 3.5 1.2 3.5 4"/></svg>
+      </div>
+      <div class="pillar"><span class="n">05</span><span class="t">Foco en el usuario</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <span class="sec-title">Digitalizar no es transformar</span>
+      <span class="rule"></span>
+    </div>
+    <div class="two">
+      <div class="card">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+        <h3>Digitalización</h3>
+        <p>Cambiar el soporte: del papel al software. Hace lo mismo, más rápido.</p>
+      </div>
+      <div class="card dark">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h13l-2.5-2.5M20 17H7l2.5 2.5"/><path d="M4 7l3 3M20 17l-3-3"/></svg>
+        <h3>Transformación digital</h3>
+        <p>Cambiar la forma de trabajar, decidir y crear valor con la tecnología.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <span class="sec-title">Scrum en 4 tiempos</span>
+      <span class="rule"></span>
+    </div>
+    <div class="flow">
+      <div class="step"><div class="big">1</div><div class="name">Backlog</div><div class="desc">Priorizar lo que más valor aporta.</div></div>
+      <div class="step"><div class="big">2</div><div class="name">Sprint</div><div class="desc">Un objetivo concreto, en tiempo corto.</div></div>
+      <div class="step"><div class="big">3</div><div class="name">Daily</div><div class="desc">Sincronizar, detectar bloqueos.</div></div>
+      <div class="step"><div class="big">4</div><div class="name">Review + Retro</div><div class="desc">Mostrar, aprender y mejorar.</div></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <span class="sec-title">Mi proyecto en 3 sprints</span>
+      <span class="rule"></span>
+    </div>
+    <div class="timeline">
+      <div class="tl">
+        <div class="tag">SPRINT 1 · INVESTIGAR</div>
+        <h4>Definir el rumbo</h4>
+        <p>Fuentes confiables, público objetivo y mensaje central de la infografía.</p>
+      </div>
+      <div class="tl">
+        <div class="tag">SPRINT 2 · DISEÑAR</div>
+        <h4>Convertir ideas en estructura</h4>
+        <p>Retícula, jerarquía tipográfica, paleta y revisión de accesibilidad.</p>
+      </div>
+      <div class="tl">
+        <div class="tag">SPRINT 3 · ENTREGAR</div>
+        <h4>Publicar y aprender</h4>
+        <p>Control de calidad, enlaces compartidos y retrospectiva del equipo.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="quote">La tecnología cambia rápido.<br>La mentalidad, también.</div>
+    <div class="who">
+      <b>Axel Leonardo Aguilar Cordova</b>
+      Digital Mindset · Metodologías ágiles<br>
+      Fuentes: Digital House · Scrum Guide 2020
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
